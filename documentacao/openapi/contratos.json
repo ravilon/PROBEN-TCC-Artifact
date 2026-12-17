@@ -2,8 +2,8 @@
   "openapi": "3.0.3",
   "info": {
     "title": "PROBEN — recorte acadêmico de contratos",
-    "version": "1.0.0",
-    "description": "Seleção documental de campos de ingestão canônica, baseada no DTO inspecionado. Não descreve uma API operacional nem o contrato integral."
+    "version": "1.1.0",
+    "description": "Recortes acadêmicos dos DTOs Java inspecionados. Não constitui especificação de API operacional; não descreve rotas, servidores ou autenticação."
   },
   "paths": {},
   "components": {
@@ -46,6 +46,209 @@
             "example": {
               "temperatura": 23.5
             }
+          }
+        }
+      },
+      "CanonicalIngestResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "CREATED",
+              "DUPLICATE",
+              "CONFLICT"
+            ]
+          },
+          "duplicate": {
+            "type": "boolean"
+          },
+          "medicaoId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "messageId": {
+            "type": "string"
+          },
+          "apiReceivedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "originalApiReceivedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "duplicateDetectedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "conflictDetectedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "description": "Recorte dos resultados de ingestão; campos não aplicáveis podem estar ausentes ou nulos."
+      },
+      "TelemetryEventResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "producerId": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "REST",
+              "MQTT"
+            ]
+          },
+          "messageId": {
+            "type": "string"
+          },
+          "sensorId": {
+            "type": "string"
+          },
+          "sourceTimestamp": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "receivedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "payload": {},
+          "payloadHash": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "description": "Recorte do evento bruto, sem estruturas administrativas."
+      },
+      "ParametroQualificacaoResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "regraParametroId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "regraNome": {
+            "type": "string"
+          },
+          "resultado": {
+            "type": "string"
+          },
+          "severidade": {
+            "type": "integer"
+          },
+          "mensagem": {
+            "type": "string"
+          },
+          "avaliadoEm": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "MedicaoResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "sensorExternalId": {
+            "type": "string"
+          },
+          "tipoNome": {
+            "type": "string"
+          },
+          "compartimentoId": {
+            "type": "string"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "receivedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "source": {
+            "type": "string"
+          },
+          "valores": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "qualificacoes": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/ParametroQualificacaoResponse"
+              }
+            }
+          }
+        }
+      },
+      "NumericBucketResponse": {
+        "type": "object",
+        "properties": {
+          "sensorExternalId": {
+            "type": "string"
+          },
+          "sensorNome": {
+            "type": "string"
+          },
+          "parametroDefId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "parametroNome": {
+            "type": "string"
+          },
+          "unidade": {
+            "type": "string"
+          },
+          "compartimentoId": {
+            "type": "string"
+          },
+          "bucketStart": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "bucketEnd": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "averageValue": {
+            "type": "number"
+          },
+          "minimumValue": {
+            "type": "number"
+          },
+          "maximumValue": {
+            "type": "number"
+          },
+          "sampleCount": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "aggregationVersion": {
+            "type": "integer"
           }
         }
       }

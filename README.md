@@ -22,3 +22,9 @@ Este repositório independente contém recortes documentais acadêmicos, não um
 - [Experimento Drools](benchmarks/drools.md)
 
 Os recortes não substituem a documentação interna nem permitem reproduzir integralmente a implantação. A seleção de evidências permanece sujeita a revisão acadêmica.
+
+## Material complementar ampliado
+
+- [Semântica das missões e janelas](arquitetura/missoes.md)
+- [Resultados individuais em CSV](benchmarks/repeticoes.csv) e [metodologia estatística](benchmarks/metodologia.md)
+- [Proveniência e limites](evidencias/proveniencia.md)

@@ -40,3 +40,7 @@ A campanha é um ensaio controlado de fluxo completo em taxa sustentada de 2 msg
 ## Proveniência e disponibilidade
 
 Extrato do relatório histórico, preservando resultados e limitações. Os registros brutos, scripts e identificadores operacionais permanecem no acervo privado. Não constitui nova execução.
+
+## Dados individuais
+
+As doze repetições estão disponíveis em [CSV](repeticoes.csv), com campos numéricos selecionados do relatório histórico. Consulte a [metodologia](metodologia.md) para interpretação.
