@@ -1,0 +1,54 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "PROBEN — recorte acadêmico de contratos",
+    "version": "1.0.0",
+    "description": "Seleção documental de campos de ingestão canônica, baseada no DTO inspecionado. Não descreve uma API operacional nem o contrato integral."
+  },
+  "paths": {},
+  "components": {
+    "schemas": {
+      "CanonicalIngestRequest": {
+        "type": "object",
+        "required": [
+          "messageId",
+          "sensorExternalId",
+          "timestamp",
+          "source",
+          "values"
+        ],
+        "properties": {
+          "messageId": {
+            "type": "string",
+            "example": "mensagem-exemplo"
+          },
+          "sensorExternalId": {
+            "type": "string",
+            "example": "sensor-exemplo"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-01-01T12:00:00Z"
+          },
+          "source": {
+            "type": "string",
+            "description": "Origem da medição; valores internos omitidos."
+          },
+          "sourceReceivedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "values": {
+            "type": "object",
+            "additionalProperties": true,
+            "minProperties": 1,
+            "example": {
+              "temperatura": 23.5
+            }
+          }
+        }
+      }
+    }
+  }
+}
