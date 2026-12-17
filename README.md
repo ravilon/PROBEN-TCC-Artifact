@@ -13,7 +13,7 @@ Este repositório independente contém recortes documentais acadêmicos, não um
 - [Arquitetura e fluxos](arquitetura/README.md)
 - [Catálogo de dados](modelagem/catalogo.md)
 - [Modelo documental](modelagem/mongodb.md)
-- [DER revisado](modelagem/DER-PROBEN.drawio) — cópia com rótulos de atributos pessoais e de autenticação omitidos; não é o arquivo original integral.
+- [DER completo](modelagem/DER-PROBEN.drawio) — cópia integral do modelo utilizado no TCC; contém a estrutura de dados, não registros reais.
 - [MQTT](arquitetura/mqtt.md)
 - [Segurança](arquitetura/seguranca.md)
 - [Observabilidade](arquitetura/observabilidade.md)
