@@ -1,0 +1,3 @@
+# Modelo documental da telemetria — extrato acadêmico
+
+O evento bruto preserva identificação da mensagem, origem, instante de origem e recebimento, conteúdo original, estado de processamento e expiração. A identidade do produtor, origem e mensagem sustentam a idempotência bruta. O índice TTL permite retenção automática dos eventos brutos; a medição canônica no PostgreSQL não é substituída por esse documento. A relação entre as representações é lógica, não uma chave estrangeira entre bancos. O reprocessamento preserva o conteúdo original. Foram omitidos nomes de índices internos e operações administrativas.
